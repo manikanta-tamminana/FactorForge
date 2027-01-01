@@ -1,0 +1,21 @@
+# Local deployment
+
+The supported deployment is local. `make demo` starts API and UI. `docker compose up --build` is the clean containerized deployment and smoke-test path, with an API health check and a persistent local volume. The browser-visible ports bind to loopback only. The frontend calls the local API.
+
+The local volume and SQLite file can contain user-provided market data and reports. Keep them private. Raw imports and run storage are ignored by Git. Back them up or remove them deliberately. No cloud host is configured, and no external deployment is authorized or performed.
+
+A future shared deployment would need authentication, TLS, a managed database, access control, backup and retention policies, resource controls, source-data exposure review and cost review. This unauthenticated local application must not be exposed to an untrusted network.
+
+## Free-tier options assessed on 2027-01-01
+
+| Option | Frontend | FastAPI | SQLite and persistence | Assessment |
+|---|---|---|---|---|
+| Cloudflare Pages | Strong fit for the built React static files. Static asset requests are free on both Pages plans. | Cloudflare Workers now documents Python and FastAPI support, but this app would need a Workers adapter and compatibility work for its pandas/numpy/SQLite storage stack. | D1 is SQLite-compatible storage as a hosted service, but it is not a drop-in local SQLite file or Python `sqlite3` connection. A storage adapter and data migration would be needed. | Good static frontend option. Backend/database migration is a separate engineering project. |
+| Render | Free static-site hosting is available. | Free web services can sleep/restart and have ephemeral filesystems. | Persistent disks are restricted to paid services, so local SQLite files on a free service can be lost on restart or redeploy. | Not safe for this SQLite-backed API on the free tier. |
+| PythonAnywhere | One free web app is listed. It could also serve the UI only with extra configuration. | Supports a small free web app with one worker, 100 CPU seconds, 512 MiB disk, and a one-month expiry under current free-account limits. | SQLite is available on the filesystem, though PythonAnywhere says it does not recommend SQLite as a production database. | May support a short-lived low-traffic demo. Resource and expiry limits make it a poor durable project host. |
+| Railway | Static frontend can be deployed as a service. | Free resources are available with plan and account constraints. | Current volume docs list 0.5 GB for Free and Trial tiers. Trial volumes have a stated deletion policy after trial credits expire. | Technically plausible for a temporary demo, with persistence and billing/retention caveats. Recheck account-specific terms before use. |
+| Fly.io | Can run the frontend in a container. | Container deployment is possible. | Volumes are persistent but billed as provisioned storage. The current Free plan includes $5 monthly usage credit, requires a card for the recurring credit, and usage can move to a paid plan after credit is exhausted. | Not a guaranteed zero-cost permanent host. |
+
+No provider was connected or deployed. The recommended immediate choice is to keep the current app local. A static frontend can be hosted separately later, but the API must gain authentication, request controls and an explicit data-protection model before public exposure. Any hosted database should be selected and migrated deliberately rather than treating D1 or a filesystem volume as a transparent replacement for the current SQLite file.
+
+Provider references checked during this assessment: [Cloudflare Pages limits](https://developers.cloudflare.com/pages/platform/limits/), [Cloudflare FastAPI support](https://developers.cloudflare.com/workers/languages/python/packages/fastapi/), [Cloudflare D1 pricing](https://developers.cloudflare.com/d1/platform/pricing/), [Render free services](https://render.com/docs/free), [Render persistent disks](https://render.com/docs/disks), [PythonAnywhere free-account features](https://help.pythonanywhere.com/pages/FreeAccountsFeatures/), [PythonAnywhere database types](https://help.pythonanywhere.com/pages/KindsOfDatabases/), [Railway free plan](https://docs.railway.com/pricing/free-plan), [Railway volumes](https://docs.railway.com/volumes/reference), and [Fly.io pricing](https://fly.io/pricing/).
