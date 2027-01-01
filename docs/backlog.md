@@ -56,7 +56,7 @@
 
 - [x] GitHub authentication and API account identity confirmed
 - [x] GitHub ID-based noreply author address selected to avoid exposing a personal email
-- [ ] Create meaningful local commits and feature branches with the verified author identity
-- [ ] Review public contents, create/push standalone repository and preserve topic history
-- [ ] Validate Actions, verify remote commit/history and release gate
+- [x] Create meaningful local commits and feature branches using the account-ID-based GitHub noreply identity
+- [x] Review public contents, create/push standalone repository and preserve topic history through merged feature PRs
+- [x] Validate Actions and verify remote commit attribution, history and publication links
 - [ ] Tag v1.0.0 only after remaining acceptance gates pass

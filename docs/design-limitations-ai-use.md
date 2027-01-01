@@ -15,4 +15,4 @@ No licensed real-market dataset is included, so no genuine-market result is clai
 - Browser testing exposed a CORS origin mismatch and an incorrect accessibility selector. Both were fixed, then the full import-to-results and mobile flows passed in Playwright.
 - Type checking found missing Pandas stubs and index typing issues. Pinned stubs and typed index conversion resolved them.
 - No real-market prices or performance results were generated. Dependency resolution later succeeded using the authorized network path, and both Python and npm lockfiles are now present.
-- Remaining uncertainty is real-market data provenance and performance, plus GitHub CI/publication until authentication is restored. Docker Compose and local vulnerability audits have been run and passed. GitHub Actions has not yet run.
+- Remaining uncertainty is real-market data provenance and performance. The public repository and GitHub Actions are verified. The latest main workflow passed backend, frontend and Gitleaks jobs. Docker Compose and local vulnerability audits have also passed. External deployment remains intentionally unperformed because the API has no authentication or user isolation.
